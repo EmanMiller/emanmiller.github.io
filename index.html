@@ -3,30 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emmanuel Miller | AI Engineer & Web Designer</title>
-    <meta name="description" content="Emmanuel Miller — AI Agent Engineer, Full-Stack Developer, and Web Designer based in Chicago. Building intelligent systems and stunning websites for businesses.">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0e0e0f">
+    <title>Emmanuel Miller — AI Engineer building Marcus AI in Chicago</title>
+    <meta name="description" content="Emmanuel Miller is a Chicago-based AI engineer and full-stack developer. Builder of Marcus AI (voice-first AI COO with 8 specialist agents) and Build With Eman. 5+ years backend at Crate &amp; Barrel.">
+    <meta name="author" content="Emmanuel Miller">
+    <link rel="canonical" href="https://emanmiller.github.io/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Emmanuel Miller — AI Engineer building Marcus AI">
+    <meta property="og:description" content="Chicago-based AI engineer. Builder of Marcus AI (voice-first AI COO) and Build With Eman.">
+    <meta property="og:url" content="https://emanmiller.github.io/">
+    <meta property="og:site_name" content="Emmanuel Miller">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@miller_eman">
+    <meta name="twitter:creator" content="@miller_eman">
+    <meta name="twitter:title" content="Emmanuel Miller — AI Engineer building Marcus AI">
+    <meta name="twitter:description" content="Chicago-based AI engineer. Builder of Marcus AI (voice-first AI COO) and Build With Eman.">
+
+    <!-- Favicon (inline SVG, no extra request) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0e0f'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,Menlo,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%2385adff'%3Eem%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg: #09090b;
-            --bg-card: #18181b;
-            --bg-hover: #27272a;
-            --border: #27272a;
-            --border-light: #3f3f46;
-            --text: #fafafa;
-            --text-dim: #a1a1aa;
-            --text-muted: #71717a;
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.15);
-            --green: #22c55e;
-            --orange: #f97316;
+            /* BWE brand tokens — kept in sync with /Users/.../BuildWithEman/tailwind.config.ts */
+            --bg: #0e0e0f;
+            --bg-card: #1a191b;
+            --bg-hover: #201f21;
+            --border: #2a2a2c;
+            --border-light: #484849;
+            --text: #f3f1f2;
+            --text-dim: #c5c2c3;
+            --text-muted: #adaaab;
+            --accent: #85adff;
+            --accent-hover: #699cff;
+            --accent-glow: rgba(133, 173, 255, 0.18);
+            --secondary: #ac8aff;
+            --tertiary: #fbabff;
+            --green: #34d399;
+            --gold: #f5d58a;
             --radius: 12px;
         }
 
         html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        .skip-link {
+            position: absolute; left: -9999px; top: 0;
+            background: var(--accent); color: #0e0e0f;
+            padding: 0.75rem 1.25rem; border-radius: 8px;
+            font-weight: 600; text-decoration: none; z-index: 1000;
+        }
+        .skip-link:focus { left: 1rem; top: 1rem; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -57,21 +103,23 @@
         .nav-logo span { color: var(--accent); }
         .nav-links { display: flex; gap: 2rem; list-style: none; }
         .nav-links a {
-            color: var(--text-muted); text-decoration: none;
+            color: var(--text-dim); text-decoration: none;
             font-size: 0.875rem; font-weight: 500;
             transition: color 0.2s;
         }
-        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
         .nav-cta {
             padding: 0.5rem 1.25rem; background: var(--accent);
             color: #fff; border-radius: 8px; text-decoration: none;
             font-size: 0.875rem; font-weight: 600;
             transition: all 0.2s;
         }
-        .nav-cta:hover { background: #2563eb; transform: translateY(-1px); }
+        .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); color: #0e0e0f; }
+        .nav-cta { color: #0e0e0f; }
 
         .hamburger {
             display: none; cursor: pointer; flex-direction: column; gap: 5px;
+            background: transparent; border: 0; padding: 4px;
         }
         .hamburger span {
             width: 22px; height: 2px; background: var(--text); border-radius: 2px;
@@ -100,7 +148,7 @@
         .hero-badge {
             display: inline-flex; align-items: center; gap: 0.5rem;
             padding: 0.375rem 1rem;
-            background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2);
+            background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.25);
             border-radius: 100px; font-size: 0.8rem; color: var(--green);
             margin-bottom: 1.5rem; font-weight: 500;
         }
@@ -110,8 +158,8 @@
             animation: pulse 2s infinite;
         }
         @keyframes pulse {
-            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
-            50% { opacity: 0.8; box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52,211,153,0.45); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 8px rgba(52,211,153,0); }
         }
         .hero h1 {
             font-family: 'Space Grotesk', sans-serif;
@@ -120,7 +168,7 @@
             letter-spacing: -1.5px; margin-bottom: 1.25rem;
         }
         .hero h1 .gradient {
-            background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 50%, var(--tertiary) 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text;
         }
@@ -138,10 +186,10 @@
             font-family: 'Inter', sans-serif;
         }
         .btn-primary {
-            background: var(--accent); color: #fff;
-            box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+            background: var(--accent); color: #0e0e0f;
+            box-shadow: 0 4px 20px rgba(133,173,255,0.25);
         }
-        .btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.4); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(133,173,255,0.35); }
         .btn-ghost {
             background: transparent; color: var(--text-dim);
             border: 1px solid var(--border-light);
@@ -204,9 +252,9 @@
             letter-spacing: 1px; padding: 0.25rem 0.75rem;
             border-radius: 100px;
         }
-        .status-live { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
-        .status-active { background: rgba(59,130,246,0.1); color: var(--accent); border: 1px solid rgba(59,130,246,0.2); }
-        .status-soon { background: rgba(249,115,22,0.1); color: var(--orange); border: 1px solid rgba(249,115,22,0.2); }
+        .status-live { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+        .status-active { background: rgba(133,173,255,0.1); color: var(--accent); border: 1px solid rgba(133,173,255,0.25); }
+        .status-soon { background: rgba(245,213,138,0.1); color: var(--gold); border: 1px solid rgba(245,213,138,0.25); }
         .project-body { padding: 1.5rem; }
         .project-card h3 {
             font-family: 'Space Grotesk', sans-serif;
@@ -285,6 +333,26 @@
         }
         .exp-company { color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
         .exp-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.65; }
+
+        .exp-extra {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+            margin-top: 2.5rem; padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .exp-extra h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--text-muted); margin-bottom: 1rem;
+        }
+        .exp-extra ul { list-style: none; padding: 0; }
+        .exp-extra li {
+            color: var(--text-dim); font-size: 0.9rem; line-height: 1.65;
+            padding: 0.4rem 0;
+        }
+        @media (max-width: 640px) {
+            .exp-extra { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
 
         /* ─── TECH STACK ─── */
         .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
@@ -373,26 +441,45 @@
             .btn { width: 100%; justify-content: center; }
             .stack-grid { grid-template-columns: 1fr; }
         }
+
+        /* ─── PRINT ─── */
+        @media print {
+            nav, .hamburger, .skip-link, .nav-cta, footer { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+            section { padding: 1rem 0 !important; page-break-inside: avoid; }
+            .hero { min-height: auto; padding: 1rem 0; }
+            .hero::before { display: none; }
+            .project-card, .service-group, .metric-card, .stack-tag {
+                background: #fff !important; color: #000 !important;
+                border: 1px solid #ccc !important;
+            }
+            a { color: #000 !important; text-decoration: underline; }
+            a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+        }
     </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
     <div class="nav-inner">
-        <a href="#" class="nav-logo">eman<span>.</span>dev</a>
+        <a href="#" class="nav-logo" aria-label="Emmanuel Miller home">eman<span>.</span>dev</a>
         <ul class="nav-links" id="navLinks">
             <li><a href="#work">Work</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#stack">Stack</a></li>
         </ul>
-        <a href="#contact" class="nav-cta">Let's Talk</a>
-        <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')">
+        <a href="#contact" class="nav-cta">Let&rsquo;s Talk</a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
             <span></span><span></span><span></span>
-        </div>
+        </button>
     </div>
 </nav>
+
+<main id="main">
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -400,24 +487,24 @@
         <div class="hero-text">
             <div class="hero-badge">Available for projects</div>
             <h1>I build <span class="gradient">intelligent systems</span> and websites that work.</h1>
-            <p class="hero-desc">AI Agent Engineer, Full-Stack Developer, and Web Designer based in Chicago. I help businesses automate operations, build production platforms, and get online with professional websites.</p>
+            <p class="hero-desc">AI agent engineer and full-stack developer based in Chicago. I architect autonomous AI systems on OpenClaw, ship production platforms for clients, and built <a href="https://buildwitheman.com" rel="noopener" style="color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px">Marcus AI</a> &mdash; a voice-first AI COO running multi-tenant in production.</p>
             <div class="hero-buttons">
-                <a href="#work" class="btn btn-primary">See My Work <i class="fas fa-arrow-down" style="font-size:0.8rem"></i></a>
-                <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+                <a href="#work" class="btn btn-primary">See my work <i class="fas fa-arrow-down" style="font-size:0.8rem" aria-hidden="true"></i></a>
+                <a href="#contact" class="btn btn-ghost">Get in touch</a>
             </div>
         </div>
-        <div class="hero-visual">
-            <div class="metric-card" style="border-color: rgba(59,130,246,0.2);">
-                <div class="metric-num">100+</div>
-                <div class="metric-label">Features shipped across client platforms</div>
+        <div class="hero-visual" aria-label="Highlights">
+            <div class="metric-card" style="border-color: rgba(133,173,255,0.25);">
+                <div class="metric-num">8</div>
+                <div class="metric-label">Specialist AI agents in the Marcus fleet (Casey, Riley, Jordan, Morgan&hellip;)</div>
             </div>
             <div class="metric-card">
-                <div class="metric-num" style="color: var(--green);">5+</div>
-                <div class="metric-label">Client projects</div>
+                <div class="metric-num" style="color: var(--green);">100+</div>
+                <div class="metric-label">Tools wired into Marcus across email, calendar, code, markets</div>
             </div>
             <div class="metric-card">
-                <div class="metric-num" style="color: var(--orange);">9+</div>
-                <div class="metric-label">AI agents deployed</div>
+                <div class="metric-num" style="color: var(--gold);">5+</div>
+                <div class="metric-label">Years backend engineering at Crate &amp; Barrel</div>
             </div>
         </div>
     </div>
@@ -427,8 +514,8 @@
 <section id="work" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
         <div class="section-label">Selected Work</div>
-        <div class="section-title">Projects that shipped.</div>
-        <div class="section-desc">Production platforms, AI agents, and websites built for real businesses.</div>
+        <h2 class="section-title">Projects that shipped.</h2>
+        <p class="section-desc">Production platforms, AI agents, and websites built for real businesses.</p>
 
         <div class="projects-grid">
             <!-- Featured: Fabulla -->
@@ -460,18 +547,21 @@
             <div class="project-card fade-in">
                 <div class="project-header">
                     <span></span>
-                    <span class="project-status-badge status-active">Active</span>
+                    <span class="project-status-badge status-live">Live</span>
                 </div>
                 <div class="project-body">
                     <h3>Marcus AI</h3>
-                    <div class="tech-stack">OpenClaw &middot; Claude API &middot; GPT-4 Vision &middot; Playwright &middot; Supabase &middot; pgvector &middot; React &middot; WebSocket</div>
-                    <p>Autonomous AI agent with 3D avatar, knowledge graph, browser automation, and semantic memory. 33+ tasks completed across 6 sprints with zero human intervention.</p>
+                    <div class="tech-stack">FastAPI &middot; Next.js &middot; Supabase &middot; OpenAI Realtime &middot; Claude &middot; Stripe &middot; pgvector &middot; OAuth (Google, Outlook)</div>
+                    <p>Voice-first AI COO that runs a small business by speech. Eight specialist agents (Casey for content, Riley for clients, Jordan for markets, Morgan for code, and four more) dispatched through a planner with persistent memory in a Postgres-backed knowledge graph. Self-correcting Plan / Execute / Reconsider harness catches hallucinations before they reach the user.</p>
                     <div class="project-tags">
-                        <span class="tag">AI Agent</span>
-                        <span class="tag">3D Avatar</span>
+                        <span class="tag">Voice AI</span>
+                        <span class="tag">Multi-Agent</span>
                         <span class="tag">Knowledge Graph</span>
+                        <span class="tag">Multi-Tenant</span>
+                        <span class="tag">SaaS</span>
                     </div>
-                    <div class="project-impact">33+ autonomous tasks &middot; 6 sprint cycles</div>
+                    <a href="https://buildwitheman.com/marcus" target="_blank" rel="noopener" class="project-link">See Marcus <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="project-impact">Live in production &middot; from $99/mo &middot; free self-host tier</div>
                 </div>
             </div>
 
@@ -479,16 +569,15 @@
             <div class="project-card fade-in">
                 <div class="project-header">
                     <span></span>
-                    <span class="project-status-badge status-soon">Launching Soon</span>
+                    <span class="project-status-badge status-soon">Launching Q2 2026</span>
                 </div>
                 <div class="project-body">
                     <h3>PatientlyAmbitious</h3>
-                    <div class="tech-stack">React &middot; Node.js &middot; Supabase &middot; Email Integration</div>
-                    <p>Athletics booking platform with admin dashboards, calendar scheduling, player goal tracking, workout plans, and automated email notifications. 44+ features completed.</p>
+                    <div class="tech-stack">React &middot; Node.js &middot; Supabase &middot; Resend</div>
+                    <p>Fitness booking platform for athletes &mdash; admin dashboards, calendar scheduling, player goal tracking, promotions, testimonials, and email notifications. Built and tested ahead of launch with the first cohort of clients lined up.</p>
                     <div class="project-tags">
                         <span class="tag">Booking</span>
                         <span class="tag">Dashboard</span>
-                        <span class="tag">Calendar</span>
                         <span class="tag">Fitness</span>
                     </div>
                     <div class="project-impact">44+ features delivered ahead of schedule</div>
@@ -502,34 +591,36 @@
                     <span class="project-status-badge status-live">Live</span>
                 </div>
                 <div class="project-body">
-                    <h3>BuildWithEman</h3>
-                    <div class="tech-stack">Next.js &middot; Supabase &middot; Stripe &middot; Resend &middot; AI Advisor</div>
-                    <p>My web design studio platform. Automated outreach, AI-powered site previews, Stripe checkout, and a self-evolving advisor that optimizes campaigns. Built to scale from 0 to 25+ clients.</p>
+                    <h3>Build With Eman</h3>
+                    <div class="tech-stack">Next.js &middot; Supabase &middot; Stripe &middot; Resend &middot; Vercel</div>
+                    <p>Storefront and onboarding platform for the Marcus AI product line. Tier-based Stripe checkout, OAuth onboarding for Google + Outlook, install-tracking telemetry, and Casey&rsquo;s outreach engine that sent 750+ personalized emails in a single overnight campaign.</p>
                     <div class="project-tags">
                         <span class="tag">SaaS</span>
-                        <span class="tag">Automation</span>
-                        <span class="tag">AI</span>
                         <span class="tag">Stripe</span>
+                        <span class="tag">OAuth</span>
+                        <span class="tag">Outbound</span>
                     </div>
-                    <div class="project-impact">End-to-end automated client acquisition pipeline</div>
+                    <a href="https://buildwitheman.com" target="_blank" rel="noopener" class="project-link">Visit live site <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="project-impact">Production checkout, onboarding, and outbound pipeline</div>
                 </div>
             </div>
 
-            <!-- Clout + Grafana -->
+            <!-- Crate & Barrel Design Services -->
             <div class="project-card fade-in">
                 <div class="project-header">
                     <span></span>
-                    <span class="project-status-badge status-active">In Dev</span>
+                    <span class="project-status-badge status-live">In Production</span>
                 </div>
                 <div class="project-body">
-                    <h3>Clout &middot; iOS App</h3>
-                    <div class="tech-stack">Swift &middot; AI/ML</div>
-                    <p>iOS app using AI to help users grow social media presence. Content recommendations, engagement analytics, and ML-powered growth strategies.</p>
+                    <h3>Crate &amp; Barrel Design Services</h3>
+                    <div class="tech-stack">.NET / C# &middot; ASP.NET &middot; Playwright &middot; AWS &middot; Terraform</div>
+                    <p>Backend engineering on the Design Services platform that processes a large share of furniture sales for a Fortune 500 retailer. High-performance C# facade, Playwright test automation that lifted code coverage materially, and Terraform module work with the DevOps team.</p>
                     <div class="project-tags">
-                        <span class="tag">iOS</span>
-                        <span class="tag">Swift</span>
-                        <span class="tag">AI/ML</span>
+                        <span class="tag">Enterprise</span>
+                        <span class="tag">Backend</span>
+                        <span class="tag">Test Automation</span>
                     </div>
+                    <div class="project-impact">5+ years &middot; high-traffic retail platform</div>
                 </div>
             </div>
 
@@ -557,8 +648,8 @@
 <section id="services">
     <div class="container">
         <div class="section-label">Services</div>
-        <div class="section-title">Two ways I can help.</div>
-        <div class="section-desc">Whether you need an AI-powered platform or a clean website to get your business online.</div>
+        <h2 class="section-title">Two ways I can help.</h2>
+        <p class="section-desc">Whether you need an AI-powered platform or a clean website to get your business online.</p>
 
         <div class="services-grid">
             <div class="service-group fade-in">
@@ -600,22 +691,22 @@
 <section id="experience" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
         <div class="section-label">Experience</div>
-        <div class="section-title">Where I've worked.</div>
+        <h2 class="section-title">Where I&rsquo;ve worked.</h2>
         <div class="exp-grid">
             <div class="exp-item fade-in">
                 <div class="exp-year">2024 &mdash; Present</div>
                 <div>
-                    <div class="exp-role">Founder & AI Agent Engineer</div>
-                    <div class="exp-company">EmanMiller Agency &middot; Chicago, IL</div>
-                    <div class="exp-desc">Full-service AI development agency. 9+ specialized AI agents deployed across client projects. Building production platforms for real businesses.</div>
+                    <div class="exp-role">Founder &amp; AI Agent Engineer</div>
+                    <div class="exp-company">EmanMiller Agency / Build With Eman &middot; Chicago, IL</div>
+                    <div class="exp-desc">Architected Marcus AI on OpenClaw &mdash; an autonomous voice-first AI COO with 8 specialist agents, persistent knowledge-graph memory in Postgres + pgvector, and a self-correcting Plan / Execute / Reconsider harness. Shipped Fabulla Diamonds (live e-commerce + AI marketing) and PatientlyAmbitious (fitness booking, launching Q2 2026).</div>
                 </div>
             </div>
             <div class="exp-item fade-in">
                 <div class="exp-year">2021 &mdash; Present</div>
                 <div>
                     <div class="exp-role">Backend Engineer</div>
-                    <div class="exp-company">Crate & Barrel &middot; Chicago, IL</div>
-                    <div class="exp-desc">Led Design Services platform build powering ~80% of furniture sales. Enterprise .NET/C# systems, Playwright test automation, AWS/Terraform infrastructure.</div>
+                    <div class="exp-company">Crate &amp; Barrel &middot; Chicago, IL</div>
+                    <div class="exp-desc">Backend on the Design Services platform that processes a large share of furniture sales. High-performance C# facade in .NET, Playwright test automation that lifted code coverage materially, and Terraform module work with the DevOps team.</div>
                 </div>
             </div>
             <div class="exp-item fade-in">
@@ -639,8 +730,25 @@
                 <div>
                     <div class="exp-role">Full Stack Developer Intern</div>
                     <div class="exp-company">Weblink Technologies</div>
-                    <div class="exp-desc">Full-stack development with web applications, gaining hands-on experience across frontend and backend systems.</div>
+                    <div class="exp-desc">MERN-stack training and Kibana / ELK dashboarding work.</div>
                 </div>
+            </div>
+        </div>
+
+        <div class="exp-extra">
+            <div class="exp-extra-col">
+                <h3>Education</h3>
+                <ul>
+                    <li>Associate of Arts, Business Management &mdash; McHenry County College</li>
+                    <li>Associate, Computer Science / Engineering &mdash; College of DuPage</li>
+                </ul>
+            </div>
+            <div class="exp-extra-col">
+                <h3>Certifications</h3>
+                <ul>
+                    <li>Specialized Training: Elasticsearch</li>
+                    <li>Prompt Engineering for ChatGPT &mdash; Coursera</li>
+                </ul>
             </div>
         </div>
     </div>
@@ -650,17 +758,17 @@
 <section id="stack">
     <div class="container">
         <div class="section-label">Tech Stack</div>
-        <div class="section-title">Tools I use.</div>
-        <div class="section-desc"></div>
+        <h2 class="section-title">Tools I use.</h2>
+        <p class="section-desc">The things I reach for when I&rsquo;m shipping. Strong opinions, weakly held.</p>
 
         <div class="stack-grid">
             <div class="stack-group fade-in">
-                <h4>AI & ML</h4>
+                <h4>AI &amp; Voice</h4>
                 <div class="stack-items">
                     <span class="stack-tag">Claude API</span>
-                    <span class="stack-tag">GPT-4</span>
+                    <span class="stack-tag">OpenAI Realtime</span>
+                    <span class="stack-tag">GPT-4 / 4o</span>
                     <span class="stack-tag">Gemini</span>
-                    <span class="stack-tag">LangChain</span>
                     <span class="stack-tag">pgvector</span>
                     <span class="stack-tag">OpenClaw</span>
                 </div>
@@ -688,11 +796,12 @@
             <div class="stack-group fade-in">
                 <h4>Backend</h4>
                 <div class="stack-items">
+                    <span class="stack-tag">FastAPI</span>
                     <span class="stack-tag">.NET / ASP.NET</span>
                     <span class="stack-tag">Node.js</span>
                     <span class="stack-tag">Flask</span>
-                    <span class="stack-tag">REST APIs</span>
-                    <span class="stack-tag">GraphQL</span>
+                    <span class="stack-tag">REST</span>
+                    <span class="stack-tag">WebSocket</span>
                 </div>
             </div>
             <div class="stack-group fade-in">
@@ -707,12 +816,13 @@
                 </div>
             </div>
             <div class="stack-group fade-in">
-                <h4>Tools</h4>
+                <h4>Ops &amp; Tools</h4>
                 <div class="stack-items">
                     <span class="stack-tag">Playwright</span>
-                    <span class="stack-tag">Git</span>
                     <span class="stack-tag">Stripe</span>
                     <span class="stack-tag">Resend</span>
+                    <span class="stack-tag">OAuth (Google, Outlook)</span>
+                    <span class="stack-tag">Vercel</span>
                     <span class="stack-tag">Grafana</span>
                 </div>
             </div>
@@ -724,52 +834,169 @@
 <section id="contact" class="contact-section">
     <div class="container">
         <div class="section-label">Contact</div>
-        <div class="section-title">Let's build something.</div>
-        <div class="section-desc">Whether you need an AI platform, a website for your business, or want to discuss a project — I'm one message away.</div>
+        <h2 class="section-title">Let&rsquo;s build something.</h2>
+        <p class="section-desc">Need an AI platform, a small-business website, or want to talk about a project? I&rsquo;m one message away.</p>
 
         <div class="contact-grid">
             <div class="fade-in">
                 <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
                     <div class="contact-detail">
                         <div class="label">Email</div>
-                        <a href="mailto:emmanuelmiller355@gmail.com">emmanuelmiller355@gmail.com</a>
+                        <a href="mailto:emmanuelmiller@buildwitheman.com">emmanuelmiller@buildwitheman.com</a>
                     </div>
                 </div>
                 <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></div>
+                    <div class="contact-detail">
+                        <div class="label">Book a call</div>
+                        <a href="https://calendly.com/emmanuelmiller" target="_blank" rel="noopener">calendly.com/emmanuelmiller</a>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
                     <div class="contact-detail">
                         <div class="label">Phone</div>
                         <a href="tel:+18473636384">(847) 363-6384</a>
                     </div>
                 </div>
                 <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
                     <div class="contact-detail">
                         <div class="label">Location</div>
                         <span>Chicago, IL</span>
                     </div>
                 </div>
                 <div class="social-row">
-                    <a href="https://github.com/EmanMiller" target="_blank" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com/in/emmanuelmiller" target="_blank" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://twitter.com/miller_eman" target="_blank" class="social-btn" title="X"><i class="fab fa-x-twitter"></i></a>
-                    <a href="https://upwork.com/freelancers/~01ba327c3a3eeb8c89" target="_blank" class="social-btn" title="Upwork"><i class="fas fa-briefcase"></i></a>
+                    <a href="https://github.com/EmanMiller" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/emmanuelmiller/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://x.com/miller_eman" target="_blank" rel="noopener" class="social-btn" aria-label="X (Twitter)"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.upwork.com/freelancers/~01ba327c3a3eeb8c89" target="_blank" rel="noopener" class="social-btn" aria-label="Upwork"><i class="fas fa-briefcase" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="fade-in" style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem;">
                 <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-bottom: 0.25rem;">Need a website for your business?</h3>
                 <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1.25rem;">Clean, professional sites starting at $500. Live in about a week.</p>
-                <a href="mailto:emmanuelmiller355@gmail.com?subject=Website%20Inquiry%20-%20BuildWithEman&body=Hey%20Eman%2C%20I'm%20interested%20in%20a%20website%20for%20my%20business.%20Here's%20what%20I%20need%3A" class="btn btn-primary" style="width:100%;justify-content:center;">Get a Free Mockup <i class="fas fa-arrow-right" style="font-size:0.8rem"></i></a>
+                <a href="mailto:emmanuelmiller@buildwitheman.com?subject=Website%20Inquiry%20%E2%80%94%20Build%20With%20Eman&body=Hey%20Eman%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business.%20Here%27s%20what%20I%20need%3A" class="btn btn-primary" style="width:100%;justify-content:center;">Get a Free Mockup <i class="fas fa-arrow-right" style="font-size:0.8rem" aria-hidden="true"></i></a>
                 <p style="color: var(--text-muted); font-size: 0.75rem; text-align: center; margin-top: 0.75rem;">No commitment. I'll show you what your site could look like.</p>
             </div>
         </div>
     </div>
 </section>
 
-<footer>
+</main>
+
+<footer role="contentinfo">
     <p>&copy; 2026 Emmanuel Miller. Built in Chicago.</p>
 </footer>
+
+<!-- Structured data — helps AI search (ChatGPT, Perplexity, AI Overviews) cite this page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://emanmiller.github.io/#emmanuel",
+      "name": "Emmanuel Miller",
+      "givenName": "Emmanuel",
+      "familyName": "Miller",
+      "alternateName": "Eman Miller",
+      "url": "https://emanmiller.github.io/",
+      "image": "https://emanmiller.github.io/",
+      "email": "emmanuelmiller@buildwitheman.com",
+      "telephone": "+1-847-363-6384",
+      "jobTitle": "AI Agent Engineer & Full-Stack Developer",
+      "description": "Chicago-based AI agent engineer and full-stack developer. Founder of Build With Eman; architect of Marcus AI, a voice-first AI COO running multi-tenant in production. Backend engineer at Crate & Barrel.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chicago",
+        "addressRegion": "IL",
+        "addressCountry": "US"
+      },
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Build With Eman",
+          "url": "https://buildwitheman.com"
+        },
+        {
+          "@type": "Organization",
+          "name": "Crate & Barrel",
+          "url": "https://www.crateandbarrel.com"
+        }
+      ],
+      "knowsAbout": [
+        "AI agent engineering",
+        "Voice AI",
+        "OpenAI Realtime API",
+        "Claude API",
+        "OpenClaw",
+        "Knowledge graphs",
+        "Retrieval augmented generation",
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "Supabase",
+        "PostgreSQL",
+        ".NET / C#",
+        "Stripe",
+        "OAuth integrations"
+      ],
+      "sameAs": [
+        "https://github.com/EmanMiller",
+        "https://www.linkedin.com/in/emmanuelmiller/",
+        "https://x.com/miller_eman",
+        "https://www.upwork.com/freelancers/~01ba327c3a3eeb8c89",
+        "https://buildwitheman.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://emanmiller.github.io/#site",
+      "url": "https://emanmiller.github.io/",
+      "name": "Emmanuel Miller",
+      "description": "Portfolio of Emmanuel Miller, Chicago-based AI engineer and builder of Marcus AI.",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://emanmiller.github.io/#emmanuel" }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://emanmiller.github.io/#agency",
+      "name": "EmanMiller Agency",
+      "url": "https://emanmiller.github.io/",
+      "founder": { "@id": "https://emanmiller.github.io/#emmanuel" },
+      "areaServed": "United States",
+      "serviceType": ["AI engineering", "Full-stack development", "Web design"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chicago",
+        "addressRegion": "IL",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://buildwitheman.com/marcus#app",
+      "name": "Marcus AI",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, macOS",
+      "url": "https://buildwitheman.com/marcus",
+      "description": "Marcus AI is a voice-first AI COO that runs your business through 8 specialist agents and 100+ tools — email, calendar, content, clients, markets, and code, all by voice.",
+      "creator": { "@id": "https://emanmiller.github.io/#emmanuel" },
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["h1", "h2", ".hero-desc", ".section-desc"]
+    }
+  ]
+}
+</script>
 
 <script>
 // Scroll fade-in
@@ -779,13 +1006,17 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 // Mobile nav
-document.getElementById('hamburger')?.addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('active');
-});
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+function setNavOpen(open) {
+    navLinks.classList.toggle('active', open);
+    hamburger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+hamburger?.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('active')));
 
 // Close mobile nav on link click
 document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active'));
+    a.addEventListener('click', () => setNavOpen(false));
 });
 
 // Active nav on scroll
