@@ -500,7 +500,7 @@
     <div class="container">
         <div class="section-label">Selected Work</div>
         <h2 class="section-title">Projects that shipped.</h2>
-        <div class="section-desc">Production platforms, AI agents, and websites built for real businesses.</div>
+        <p class="section-desc">Production platforms, AI agents, and websites built for real businesses.</p>
 
         <div class="projects-grid">
             <!-- Featured: Fabulla -->
@@ -634,7 +634,7 @@
     <div class="container">
         <div class="section-label">Services</div>
         <h2 class="section-title">Two ways I can help.</h2>
-        <div class="section-desc">Whether you need an AI-powered platform or a clean website to get your business online.</div>
+        <p class="section-desc">Whether you need an AI-powered platform or a clean website to get your business online.</p>
 
         <div class="services-grid">
             <div class="service-group fade-in">
@@ -744,16 +744,16 @@
     <div class="container">
         <div class="section-label">Tech Stack</div>
         <h2 class="section-title">Tools I use.</h2>
-        <div class="section-desc"></div>
+        <p class="section-desc">The things I reach for when I&rsquo;m shipping. Strong opinions, weakly held.</p>
 
         <div class="stack-grid">
             <div class="stack-group fade-in">
-                <h4>AI & ML</h4>
+                <h4>AI &amp; Voice</h4>
                 <div class="stack-items">
                     <span class="stack-tag">Claude API</span>
-                    <span class="stack-tag">GPT-4</span>
+                    <span class="stack-tag">OpenAI Realtime</span>
+                    <span class="stack-tag">GPT-4 / 4o</span>
                     <span class="stack-tag">Gemini</span>
-                    <span class="stack-tag">LangChain</span>
                     <span class="stack-tag">pgvector</span>
                     <span class="stack-tag">OpenClaw</span>
                 </div>
@@ -781,11 +781,12 @@
             <div class="stack-group fade-in">
                 <h4>Backend</h4>
                 <div class="stack-items">
+                    <span class="stack-tag">FastAPI</span>
                     <span class="stack-tag">.NET / ASP.NET</span>
                     <span class="stack-tag">Node.js</span>
                     <span class="stack-tag">Flask</span>
-                    <span class="stack-tag">REST APIs</span>
-                    <span class="stack-tag">GraphQL</span>
+                    <span class="stack-tag">REST</span>
+                    <span class="stack-tag">WebSocket</span>
                 </div>
             </div>
             <div class="stack-group fade-in">
@@ -800,12 +801,13 @@
                 </div>
             </div>
             <div class="stack-group fade-in">
-                <h4>Tools</h4>
+                <h4>Ops &amp; Tools</h4>
                 <div class="stack-items">
                     <span class="stack-tag">Playwright</span>
-                    <span class="stack-tag">Git</span>
                     <span class="stack-tag">Stripe</span>
                     <span class="stack-tag">Resend</span>
+                    <span class="stack-tag">OAuth (Google, Outlook)</span>
+                    <span class="stack-tag">Vercel</span>
                     <span class="stack-tag">Grafana</span>
                 </div>
             </div>
@@ -818,7 +820,7 @@
     <div class="container">
         <div class="section-label">Contact</div>
         <h2 class="section-title">Let&rsquo;s build something.</h2>
-        <div class="section-desc">Need an AI platform, a small-business website, or want to talk about a project? I&rsquo;m one message away.</div>
+        <p class="section-desc">Need an AI platform, a small-business website, or want to talk about a project? I&rsquo;m one message away.</p>
 
         <div class="contact-grid">
             <div class="fade-in">
@@ -872,6 +874,114 @@
 <footer role="contentinfo">
     <p>&copy; 2026 Emmanuel Miller. Built in Chicago.</p>
 </footer>
+
+<!-- Structured data — helps AI search (ChatGPT, Perplexity, AI Overviews) cite this page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://emanmiller.github.io/#emmanuel",
+      "name": "Emmanuel Miller",
+      "givenName": "Emmanuel",
+      "familyName": "Miller",
+      "alternateName": "Eman Miller",
+      "url": "https://emanmiller.github.io/",
+      "image": "https://emanmiller.github.io/",
+      "email": "emmanuelmiller@buildwitheman.com",
+      "telephone": "+1-847-363-6384",
+      "jobTitle": "AI Agent Engineer & Full-Stack Developer",
+      "description": "Chicago-based AI agent engineer and full-stack developer. Founder of Build With Eman; architect of Marcus AI, a voice-first AI COO running multi-tenant in production. Backend engineer at Crate & Barrel.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chicago",
+        "addressRegion": "IL",
+        "addressCountry": "US"
+      },
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Build With Eman",
+          "url": "https://buildwitheman.com"
+        },
+        {
+          "@type": "Organization",
+          "name": "Crate & Barrel",
+          "url": "https://www.crateandbarrel.com"
+        }
+      ],
+      "knowsAbout": [
+        "AI agent engineering",
+        "Voice AI",
+        "OpenAI Realtime API",
+        "Claude API",
+        "OpenClaw",
+        "Knowledge graphs",
+        "Retrieval augmented generation",
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "Supabase",
+        "PostgreSQL",
+        ".NET / C#",
+        "Stripe",
+        "OAuth integrations"
+      ],
+      "sameAs": [
+        "https://github.com/EmanMiller",
+        "https://www.linkedin.com/in/emmanuelmiller/",
+        "https://x.com/miller_eman",
+        "https://www.upwork.com/freelancers/~01ba327c3a3eeb8c89",
+        "https://buildwitheman.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://emanmiller.github.io/#site",
+      "url": "https://emanmiller.github.io/",
+      "name": "Emmanuel Miller",
+      "description": "Portfolio of Emmanuel Miller, Chicago-based AI engineer and builder of Marcus AI.",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://emanmiller.github.io/#emmanuel" }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://emanmiller.github.io/#agency",
+      "name": "EmanMiller Agency",
+      "url": "https://emanmiller.github.io/",
+      "founder": { "@id": "https://emanmiller.github.io/#emmanuel" },
+      "areaServed": "United States",
+      "serviceType": ["AI engineering", "Full-stack development", "Web design"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chicago",
+        "addressRegion": "IL",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://buildwitheman.com/marcus#app",
+      "name": "Marcus AI",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, macOS",
+      "url": "https://buildwitheman.com/marcus",
+      "description": "Marcus AI is a voice-first AI COO that runs your business through 8 specialist agents and 100+ tools — email, calendar, content, clients, markets, and code, all by voice.",
+      "creator": { "@id": "https://emanmiller.github.io/#emmanuel" },
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["h1", "h2", ".hero-desc", ".section-desc"]
+    }
+  ]
+}
+</script>
 
 <script>
 // Scroll fade-in
