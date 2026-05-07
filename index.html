@@ -3,30 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emmanuel Miller | AI Engineer & Web Designer</title>
-    <meta name="description" content="Emmanuel Miller — AI Agent Engineer, Full-Stack Developer, and Web Designer based in Chicago. Building intelligent systems and stunning websites for businesses.">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0e0e0f">
+    <title>Emmanuel Miller — AI Engineer building Marcus AI in Chicago</title>
+    <meta name="description" content="Emmanuel Miller is a Chicago-based AI engineer and full-stack developer. Builder of Marcus AI (voice-first AI COO with 8 specialist agents) and Build With Eman. 5+ years backend at Crate &amp; Barrel.">
+    <meta name="author" content="Emmanuel Miller">
+    <link rel="canonical" href="https://emanmiller.github.io/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Emmanuel Miller — AI Engineer building Marcus AI">
+    <meta property="og:description" content="Chicago-based AI engineer. Builder of Marcus AI (voice-first AI COO) and Build With Eman.">
+    <meta property="og:url" content="https://emanmiller.github.io/">
+    <meta property="og:site_name" content="Emmanuel Miller">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@miller_eman">
+    <meta name="twitter:creator" content="@miller_eman">
+    <meta name="twitter:title" content="Emmanuel Miller — AI Engineer building Marcus AI">
+    <meta name="twitter:description" content="Chicago-based AI engineer. Builder of Marcus AI (voice-first AI COO) and Build With Eman.">
+
+    <!-- Favicon (inline SVG, no extra request) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0e0f'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,Menlo,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%2385adff'%3Eem%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg: #09090b;
-            --bg-card: #18181b;
-            --bg-hover: #27272a;
-            --border: #27272a;
-            --border-light: #3f3f46;
-            --text: #fafafa;
-            --text-dim: #a1a1aa;
-            --text-muted: #71717a;
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.15);
-            --green: #22c55e;
-            --orange: #f97316;
+            /* BWE brand tokens — kept in sync with /Users/.../BuildWithEman/tailwind.config.ts */
+            --bg: #0e0e0f;
+            --bg-card: #1a191b;
+            --bg-hover: #201f21;
+            --border: #2a2a2c;
+            --border-light: #484849;
+            --text: #f3f1f2;
+            --text-dim: #c5c2c3;
+            --text-muted: #adaaab;
+            --accent: #85adff;
+            --accent-hover: #699cff;
+            --accent-glow: rgba(133, 173, 255, 0.18);
+            --secondary: #ac8aff;
+            --tertiary: #fbabff;
+            --green: #34d399;
+            --gold: #f5d58a;
             --radius: 12px;
         }
 
         html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        .skip-link {
+            position: absolute; left: -9999px; top: 0;
+            background: var(--accent); color: #0e0e0f;
+            padding: 0.75rem 1.25rem; border-radius: 8px;
+            font-weight: 600; text-decoration: none; z-index: 1000;
+        }
+        .skip-link:focus { left: 1rem; top: 1rem; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -68,10 +114,12 @@
             font-size: 0.875rem; font-weight: 600;
             transition: all 0.2s;
         }
-        .nav-cta:hover { background: #2563eb; transform: translateY(-1px); }
+        .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); color: #0e0e0f; }
+        .nav-cta { color: #0e0e0f; }
 
         .hamburger {
             display: none; cursor: pointer; flex-direction: column; gap: 5px;
+            background: transparent; border: 0; padding: 4px;
         }
         .hamburger span {
             width: 22px; height: 2px; background: var(--text); border-radius: 2px;
@@ -100,7 +148,7 @@
         .hero-badge {
             display: inline-flex; align-items: center; gap: 0.5rem;
             padding: 0.375rem 1rem;
-            background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2);
+            background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.25);
             border-radius: 100px; font-size: 0.8rem; color: var(--green);
             margin-bottom: 1.5rem; font-weight: 500;
         }
@@ -110,8 +158,8 @@
             animation: pulse 2s infinite;
         }
         @keyframes pulse {
-            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
-            50% { opacity: 0.8; box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52,211,153,0.45); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 8px rgba(52,211,153,0); }
         }
         .hero h1 {
             font-family: 'Space Grotesk', sans-serif;
@@ -120,7 +168,7 @@
             letter-spacing: -1.5px; margin-bottom: 1.25rem;
         }
         .hero h1 .gradient {
-            background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 50%, var(--tertiary) 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text;
         }
@@ -138,10 +186,10 @@
             font-family: 'Inter', sans-serif;
         }
         .btn-primary {
-            background: var(--accent); color: #fff;
-            box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+            background: var(--accent); color: #0e0e0f;
+            box-shadow: 0 4px 20px rgba(133,173,255,0.25);
         }
-        .btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.4); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(133,173,255,0.35); }
         .btn-ghost {
             background: transparent; color: var(--text-dim);
             border: 1px solid var(--border-light);
@@ -204,9 +252,9 @@
             letter-spacing: 1px; padding: 0.25rem 0.75rem;
             border-radius: 100px;
         }
-        .status-live { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
-        .status-active { background: rgba(59,130,246,0.1); color: var(--accent); border: 1px solid rgba(59,130,246,0.2); }
-        .status-soon { background: rgba(249,115,22,0.1); color: var(--orange); border: 1px solid rgba(249,115,22,0.2); }
+        .status-live { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+        .status-active { background: rgba(133,173,255,0.1); color: var(--accent); border: 1px solid rgba(133,173,255,0.25); }
+        .status-soon { background: rgba(245,213,138,0.1); color: var(--gold); border: 1px solid rgba(245,213,138,0.25); }
         .project-body { padding: 1.5rem; }
         .project-card h3 {
             font-family: 'Space Grotesk', sans-serif;
@@ -377,22 +425,26 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
     <div class="nav-inner">
-        <a href="#" class="nav-logo">eman<span>.</span>dev</a>
+        <a href="#" class="nav-logo" aria-label="Emmanuel Miller home">eman<span>.</span>dev</a>
         <ul class="nav-links" id="navLinks">
             <li><a href="#work">Work</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#stack">Stack</a></li>
         </ul>
-        <a href="#contact" class="nav-cta">Let's Talk</a>
-        <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')">
+        <a href="#contact" class="nav-cta">Let&rsquo;s Talk</a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
             <span></span><span></span><span></span>
-        </div>
+        </button>
     </div>
 </nav>
+
+<main id="main">
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -407,7 +459,7 @@
             </div>
         </div>
         <div class="hero-visual">
-            <div class="metric-card" style="border-color: rgba(59,130,246,0.2);">
+            <div class="metric-card" style="border-color: rgba(133,173,255,0.25);">
                 <div class="metric-num">100+</div>
                 <div class="metric-label">Features shipped across client platforms</div>
             </div>
@@ -427,7 +479,7 @@
 <section id="work" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
         <div class="section-label">Selected Work</div>
-        <div class="section-title">Projects that shipped.</div>
+        <h2 class="section-title">Projects that shipped.</h2>
         <div class="section-desc">Production platforms, AI agents, and websites built for real businesses.</div>
 
         <div class="projects-grid">
@@ -557,7 +609,7 @@
 <section id="services">
     <div class="container">
         <div class="section-label">Services</div>
-        <div class="section-title">Two ways I can help.</div>
+        <h2 class="section-title">Two ways I can help.</h2>
         <div class="section-desc">Whether you need an AI-powered platform or a clean website to get your business online.</div>
 
         <div class="services-grid">
@@ -600,7 +652,7 @@
 <section id="experience" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
         <div class="section-label">Experience</div>
-        <div class="section-title">Where I've worked.</div>
+        <h2 class="section-title">Where I&rsquo;ve worked.</h2>
         <div class="exp-grid">
             <div class="exp-item fade-in">
                 <div class="exp-year">2024 &mdash; Present</div>
@@ -650,7 +702,7 @@
 <section id="stack">
     <div class="container">
         <div class="section-label">Tech Stack</div>
-        <div class="section-title">Tools I use.</div>
+        <h2 class="section-title">Tools I use.</h2>
         <div class="section-desc"></div>
 
         <div class="stack-grid">
@@ -724,7 +776,7 @@
 <section id="contact" class="contact-section">
     <div class="container">
         <div class="section-label">Contact</div>
-        <div class="section-title">Let's build something.</div>
+        <h2 class="section-title">Let&rsquo;s build something.</h2>
         <div class="section-desc">Whether you need an AI platform, a website for your business, or want to discuss a project — I'm one message away.</div>
 
         <div class="contact-grid">
@@ -767,7 +819,9 @@
     </div>
 </section>
 
-<footer>
+</main>
+
+<footer role="contentinfo">
     <p>&copy; 2026 Emmanuel Miller. Built in Chicago.</p>
 </footer>
 
@@ -779,13 +833,17 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 // Mobile nav
-document.getElementById('hamburger')?.addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('active');
-});
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+function setNavOpen(open) {
+    navLinks.classList.toggle('active', open);
+    hamburger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+hamburger?.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('active')));
 
 // Close mobile nav on link click
 document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active'));
+    a.addEventListener('click', () => setNavOpen(false));
 });
 
 // Active nav on scroll
