@@ -103,11 +103,11 @@
         .nav-logo span { color: var(--accent); }
         .nav-links { display: flex; gap: 2rem; list-style: none; }
         .nav-links a {
-            color: var(--text-muted); text-decoration: none;
+            color: var(--text-dim); text-decoration: none;
             font-size: 0.875rem; font-weight: 500;
             transition: color 0.2s;
         }
-        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
         .nav-cta {
             padding: 0.5rem 1.25rem; background: var(--accent);
             color: #fff; border-radius: 8px; text-decoration: none;
@@ -440,6 +440,21 @@
             .hero-buttons { flex-direction: column; }
             .btn { width: 100%; justify-content: center; }
             .stack-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ─── PRINT ─── */
+        @media print {
+            nav, .hamburger, .skip-link, .nav-cta, footer { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+            section { padding: 1rem 0 !important; page-break-inside: avoid; }
+            .hero { min-height: auto; padding: 1rem 0; }
+            .hero::before { display: none; }
+            .project-card, .service-group, .metric-card, .stack-tag {
+                background: #fff !important; color: #000 !important;
+                border: 1px solid #ccc !important;
+            }
+            a { color: #000 !important; text-decoration: underline; }
+            a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
         }
     </style>
 </head>
