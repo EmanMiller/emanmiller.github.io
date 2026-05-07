@@ -334,6 +334,26 @@
         .exp-company { color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
         .exp-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.65; }
 
+        .exp-extra {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+            margin-top: 2.5rem; padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .exp-extra h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--text-muted); margin-bottom: 1rem;
+        }
+        .exp-extra ul { list-style: none; padding: 0; }
+        .exp-extra li {
+            color: var(--text-dim); font-size: 0.9rem; line-height: 1.65;
+            padding: 0.4rem 0;
+        }
+        @media (max-width: 640px) {
+            .exp-extra { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+
         /* ─── TECH STACK ─── */
         .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         .stack-group h4 {
@@ -452,24 +472,24 @@
         <div class="hero-text">
             <div class="hero-badge">Available for projects</div>
             <h1>I build <span class="gradient">intelligent systems</span> and websites that work.</h1>
-            <p class="hero-desc">AI Agent Engineer, Full-Stack Developer, and Web Designer based in Chicago. I help businesses automate operations, build production platforms, and get online with professional websites.</p>
+            <p class="hero-desc">AI agent engineer and full-stack developer based in Chicago. I architect autonomous AI systems on OpenClaw, ship production platforms for clients, and built <a href="https://buildwitheman.com" rel="noopener" style="color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px">Marcus AI</a> &mdash; a voice-first AI COO running multi-tenant in production.</p>
             <div class="hero-buttons">
-                <a href="#work" class="btn btn-primary">See My Work <i class="fas fa-arrow-down" style="font-size:0.8rem"></i></a>
-                <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+                <a href="#work" class="btn btn-primary">See my work <i class="fas fa-arrow-down" style="font-size:0.8rem" aria-hidden="true"></i></a>
+                <a href="#contact" class="btn btn-ghost">Get in touch</a>
             </div>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual" aria-label="Highlights">
             <div class="metric-card" style="border-color: rgba(133,173,255,0.25);">
-                <div class="metric-num">100+</div>
-                <div class="metric-label">Features shipped across client platforms</div>
+                <div class="metric-num">8</div>
+                <div class="metric-label">Specialist AI agents in the Marcus fleet (Casey, Riley, Jordan, Morgan&hellip;)</div>
             </div>
             <div class="metric-card">
-                <div class="metric-num" style="color: var(--green);">5+</div>
-                <div class="metric-label">Client projects</div>
+                <div class="metric-num" style="color: var(--green);">100+</div>
+                <div class="metric-label">Tools wired into Marcus across email, calendar, code, markets</div>
             </div>
             <div class="metric-card">
-                <div class="metric-num" style="color: var(--orange);">9+</div>
-                <div class="metric-label">AI agents deployed</div>
+                <div class="metric-num" style="color: var(--gold);">5+</div>
+                <div class="metric-label">Years backend engineering at Crate &amp; Barrel</div>
             </div>
         </div>
     </div>
@@ -512,18 +532,21 @@
             <div class="project-card fade-in">
                 <div class="project-header">
                     <span></span>
-                    <span class="project-status-badge status-active">Active</span>
+                    <span class="project-status-badge status-live">Live</span>
                 </div>
                 <div class="project-body">
                     <h3>Marcus AI</h3>
-                    <div class="tech-stack">OpenClaw &middot; Claude API &middot; GPT-4 Vision &middot; Playwright &middot; Supabase &middot; pgvector &middot; React &middot; WebSocket</div>
-                    <p>Autonomous AI agent with 3D avatar, knowledge graph, browser automation, and semantic memory. 33+ tasks completed across 6 sprints with zero human intervention.</p>
+                    <div class="tech-stack">FastAPI &middot; Next.js &middot; Supabase &middot; OpenAI Realtime &middot; Claude &middot; Stripe &middot; pgvector &middot; OAuth (Google, Outlook)</div>
+                    <p>Voice-first AI COO that runs a small business by speech. Eight specialist agents (Casey for content, Riley for clients, Jordan for markets, Morgan for code, and four more) dispatched through a planner with persistent memory in a Postgres-backed knowledge graph. Self-correcting Plan / Execute / Reconsider harness catches hallucinations before they reach the user.</p>
                     <div class="project-tags">
-                        <span class="tag">AI Agent</span>
-                        <span class="tag">3D Avatar</span>
+                        <span class="tag">Voice AI</span>
+                        <span class="tag">Multi-Agent</span>
                         <span class="tag">Knowledge Graph</span>
+                        <span class="tag">Multi-Tenant</span>
+                        <span class="tag">SaaS</span>
                     </div>
-                    <div class="project-impact">33+ autonomous tasks &middot; 6 sprint cycles</div>
+                    <a href="https://buildwitheman.com/marcus" target="_blank" rel="noopener" class="project-link">See Marcus <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="project-impact">3 paying tenants &middot; from $99/mo &middot; free self-host tier</div>
                 </div>
             </div>
 
@@ -531,16 +554,15 @@
             <div class="project-card fade-in">
                 <div class="project-header">
                     <span></span>
-                    <span class="project-status-badge status-soon">Launching Soon</span>
+                    <span class="project-status-badge status-soon">Launching Q2 2026</span>
                 </div>
                 <div class="project-body">
                     <h3>PatientlyAmbitious</h3>
-                    <div class="tech-stack">React &middot; Node.js &middot; Supabase &middot; Email Integration</div>
-                    <p>Athletics booking platform with admin dashboards, calendar scheduling, player goal tracking, workout plans, and automated email notifications. 44+ features completed.</p>
+                    <div class="tech-stack">React &middot; Node.js &middot; Supabase &middot; Resend</div>
+                    <p>Fitness booking platform for athletes &mdash; admin dashboards, calendar scheduling, player goal tracking, promotions, testimonials, and email notifications. Built and tested ahead of launch with the first cohort of clients lined up.</p>
                     <div class="project-tags">
                         <span class="tag">Booking</span>
                         <span class="tag">Dashboard</span>
-                        <span class="tag">Calendar</span>
                         <span class="tag">Fitness</span>
                     </div>
                     <div class="project-impact">44+ features delivered ahead of schedule</div>
@@ -554,34 +576,36 @@
                     <span class="project-status-badge status-live">Live</span>
                 </div>
                 <div class="project-body">
-                    <h3>BuildWithEman</h3>
-                    <div class="tech-stack">Next.js &middot; Supabase &middot; Stripe &middot; Resend &middot; AI Advisor</div>
-                    <p>My web design studio platform. Automated outreach, AI-powered site previews, Stripe checkout, and a self-evolving advisor that optimizes campaigns. Built to scale from 0 to 25+ clients.</p>
+                    <h3>Build With Eman</h3>
+                    <div class="tech-stack">Next.js &middot; Supabase &middot; Stripe &middot; Resend &middot; Vercel</div>
+                    <p>Storefront and onboarding platform for the Marcus AI product line. Tier-based Stripe checkout, OAuth onboarding for Google + Outlook, install-tracking telemetry, and Casey&rsquo;s outreach engine that sent 750+ personalized emails in a single overnight campaign.</p>
                     <div class="project-tags">
                         <span class="tag">SaaS</span>
-                        <span class="tag">Automation</span>
-                        <span class="tag">AI</span>
                         <span class="tag">Stripe</span>
+                        <span class="tag">OAuth</span>
+                        <span class="tag">Outbound</span>
                     </div>
-                    <div class="project-impact">End-to-end automated client acquisition pipeline</div>
+                    <a href="https://buildwitheman.com" target="_blank" rel="noopener" class="project-link">Visit live site <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="project-impact">Production checkout, onboarding, and outbound pipeline</div>
                 </div>
             </div>
 
-            <!-- Clout + Grafana -->
+            <!-- Crate & Barrel Design Services -->
             <div class="project-card fade-in">
                 <div class="project-header">
                     <span></span>
-                    <span class="project-status-badge status-active">In Dev</span>
+                    <span class="project-status-badge status-live">In Production</span>
                 </div>
                 <div class="project-body">
-                    <h3>Clout &middot; iOS App</h3>
-                    <div class="tech-stack">Swift &middot; AI/ML</div>
-                    <p>iOS app using AI to help users grow social media presence. Content recommendations, engagement analytics, and ML-powered growth strategies.</p>
+                    <h3>Crate &amp; Barrel Design Services</h3>
+                    <div class="tech-stack">.NET / C# &middot; ASP.NET &middot; Playwright &middot; AWS &middot; Terraform</div>
+                    <p>Backend engineering on the Design Services platform that processes a large share of furniture sales for a Fortune 500 retailer. High-performance C# facade, Playwright test automation that lifted code coverage materially, and Terraform module work with the DevOps team.</p>
                     <div class="project-tags">
-                        <span class="tag">iOS</span>
-                        <span class="tag">Swift</span>
-                        <span class="tag">AI/ML</span>
+                        <span class="tag">Enterprise</span>
+                        <span class="tag">Backend</span>
+                        <span class="tag">Test Automation</span>
                     </div>
+                    <div class="project-impact">5+ years &middot; high-traffic retail platform</div>
                 </div>
             </div>
 
@@ -657,17 +681,17 @@
             <div class="exp-item fade-in">
                 <div class="exp-year">2024 &mdash; Present</div>
                 <div>
-                    <div class="exp-role">Founder & AI Agent Engineer</div>
-                    <div class="exp-company">EmanMiller Agency &middot; Chicago, IL</div>
-                    <div class="exp-desc">Full-service AI development agency. 9+ specialized AI agents deployed across client projects. Building production platforms for real businesses.</div>
+                    <div class="exp-role">Founder &amp; AI Agent Engineer</div>
+                    <div class="exp-company">EmanMiller Agency / Build With Eman &middot; Chicago, IL</div>
+                    <div class="exp-desc">Architected Marcus AI on OpenClaw &mdash; an autonomous voice-first AI COO with 8 specialist agents, persistent knowledge-graph memory in Postgres + pgvector, and a self-correcting Plan / Execute / Reconsider harness. Shipped Fabulla Diamonds (live e-commerce + AI marketing) and PatientlyAmbitious (fitness booking, launching Q2 2026).</div>
                 </div>
             </div>
             <div class="exp-item fade-in">
                 <div class="exp-year">2021 &mdash; Present</div>
                 <div>
                     <div class="exp-role">Backend Engineer</div>
-                    <div class="exp-company">Crate & Barrel &middot; Chicago, IL</div>
-                    <div class="exp-desc">Led Design Services platform build powering ~80% of furniture sales. Enterprise .NET/C# systems, Playwright test automation, AWS/Terraform infrastructure.</div>
+                    <div class="exp-company">Crate &amp; Barrel &middot; Chicago, IL</div>
+                    <div class="exp-desc">Backend on the Design Services platform that processes a large share of furniture sales. High-performance C# facade in .NET, Playwright test automation that lifted code coverage materially, and Terraform module work with the DevOps team.</div>
                 </div>
             </div>
             <div class="exp-item fade-in">
@@ -691,8 +715,25 @@
                 <div>
                     <div class="exp-role">Full Stack Developer Intern</div>
                     <div class="exp-company">Weblink Technologies</div>
-                    <div class="exp-desc">Full-stack development with web applications, gaining hands-on experience across frontend and backend systems.</div>
+                    <div class="exp-desc">MERN-stack training and Kibana / ELK dashboarding work.</div>
                 </div>
+            </div>
+        </div>
+
+        <div class="exp-extra">
+            <div class="exp-extra-col">
+                <h3>Education</h3>
+                <ul>
+                    <li>Associate of Arts, Business Management &mdash; McHenry County College</li>
+                    <li>Associate, Computer Science / Engineering &mdash; College of DuPage</li>
+                </ul>
+            </div>
+            <div class="exp-extra-col">
+                <h3>Certifications</h3>
+                <ul>
+                    <li>Specialized Training: Elasticsearch</li>
+                    <li>Prompt Engineering for ChatGPT &mdash; Coursera</li>
+                </ul>
             </div>
         </div>
     </div>
@@ -777,42 +818,49 @@
     <div class="container">
         <div class="section-label">Contact</div>
         <h2 class="section-title">Let&rsquo;s build something.</h2>
-        <div class="section-desc">Whether you need an AI platform, a website for your business, or want to discuss a project — I'm one message away.</div>
+        <div class="section-desc">Need an AI platform, a small-business website, or want to talk about a project? I&rsquo;m one message away.</div>
 
         <div class="contact-grid">
             <div class="fade-in">
                 <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
                     <div class="contact-detail">
                         <div class="label">Email</div>
-                        <a href="mailto:emmanuelmiller355@gmail.com">emmanuelmiller355@gmail.com</a>
+                        <a href="mailto:emmanuelmiller@buildwitheman.com">emmanuelmiller@buildwitheman.com</a>
                     </div>
                 </div>
                 <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></div>
+                    <div class="contact-detail">
+                        <div class="label">Book a call</div>
+                        <a href="https://calendly.com/emmanuelmiller" target="_blank" rel="noopener">calendly.com/emmanuelmiller</a>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
                     <div class="contact-detail">
                         <div class="label">Phone</div>
                         <a href="tel:+18473636384">(847) 363-6384</a>
                     </div>
                 </div>
                 <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
                     <div class="contact-detail">
                         <div class="label">Location</div>
                         <span>Chicago, IL</span>
                     </div>
                 </div>
                 <div class="social-row">
-                    <a href="https://github.com/EmanMiller" target="_blank" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com/in/emmanuelmiller" target="_blank" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://twitter.com/miller_eman" target="_blank" class="social-btn" title="X"><i class="fab fa-x-twitter"></i></a>
-                    <a href="https://upwork.com/freelancers/~01ba327c3a3eeb8c89" target="_blank" class="social-btn" title="Upwork"><i class="fas fa-briefcase"></i></a>
+                    <a href="https://github.com/EmanMiller" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/emmanuelmiller/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://x.com/miller_eman" target="_blank" rel="noopener" class="social-btn" aria-label="X (Twitter)"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.upwork.com/freelancers/~01ba327c3a3eeb8c89" target="_blank" rel="noopener" class="social-btn" aria-label="Upwork"><i class="fas fa-briefcase" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="fade-in" style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem;">
                 <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-bottom: 0.25rem;">Need a website for your business?</h3>
                 <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1.25rem;">Clean, professional sites starting at $500. Live in about a week.</p>
-                <a href="mailto:emmanuelmiller355@gmail.com?subject=Website%20Inquiry%20-%20BuildWithEman&body=Hey%20Eman%2C%20I'm%20interested%20in%20a%20website%20for%20my%20business.%20Here's%20what%20I%20need%3A" class="btn btn-primary" style="width:100%;justify-content:center;">Get a Free Mockup <i class="fas fa-arrow-right" style="font-size:0.8rem"></i></a>
+                <a href="mailto:emmanuelmiller@buildwitheman.com?subject=Website%20Inquiry%20%E2%80%94%20Build%20With%20Eman&body=Hey%20Eman%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business.%20Here%27s%20what%20I%20need%3A" class="btn btn-primary" style="width:100%;justify-content:center;">Get a Free Mockup <i class="fas fa-arrow-right" style="font-size:0.8rem" aria-hidden="true"></i></a>
                 <p style="color: var(--text-muted); font-size: 0.75rem; text-align: center; margin-top: 0.75rem;">No commitment. I'll show you what your site could look like.</p>
             </div>
         </div>
